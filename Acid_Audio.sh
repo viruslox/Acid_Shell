@@ -1,12 +1,12 @@
 #!/bin/bash
 
 # ==============================================================================
-#  Acid_Shell v1.0
+#  Acid_Audio v1.0
 #  Algorithmic 8-Bit Drum & Bass Sequencer / Streamer
 #  Concept by VirusLox | Code by Gemini
 # ==============================================================================
 
-FILE_OUTPUT="Acid_Shell_saves.txt"
+FILE_OUTPUT="Acid_Audio_saves.txt"
 declare -a LAYERS
 FULL_FORMULA=""
 readonly OPS=("|" "|" "^" "+")
@@ -18,7 +18,7 @@ show_help() {
     echo "   / _ \|/ _| |/ _\` | \__ \ ' \/ -_) | |"
     echo "  /_/ \_\__|_|_\__,_| |___/_||_\___|_|_|"
     echo ""
-    echo "  Acid_Shell v1.0"
+    echo "  Acid_Audio v1.0"
     echo "  Algorithmic 8-Bit Drum & Bass Sequencer / Streamer"
     echo "  Concept by VirusLox | Code by Gemini"
     echo "=============================================================================="
@@ -31,7 +31,7 @@ show_help() {
     echo "  <formula>            Start with a manual bytebeat formula (e.g., 't*4')."
     echo ""
     echo "  file [filename]      Record audio to a file."
-    echo "                       If [filename] is omitted, saves as 'Acid_Shell_<date>_<time>.mp3'."
+    echo "                       If [filename] is omitted, saves as 'Acid_Audio_<date>_<time>.mp3'."
     echo ""
     echo "  srt <endpoint>       Stream audio via SRT protocol."
     echo "                       Example: $0 srt 127.0.0.1:9000"
@@ -149,7 +149,7 @@ elif [[ "$1" == "file" ]]; then
             exit 1
         fi
     else
-        FILENAME="Acid_Shell_$(date +%Y-%m-%d_%H%M%S).mp3"
+        FILENAME="Acid_Audio_$(date +%Y-%m-%d_%H%M%S).mp3"
     fi
     MODE_NAME="- Recording to '$FILENAME'"
     OUTPUT_CMD=(ffmpeg -re -f u8 -ar 8000 -ac 1 -i pipe:0 -y "$FILENAME" -v quiet)
@@ -207,7 +207,7 @@ cleanup() {
         rm -rf "$TMP_DIR"
     fi
     
-    echo "- Acid_Shell session closed."
+    echo "- Acid_Audio session closed."
     exit 0
 }
 trap cleanup SIGINT SIGTERM EXIT
@@ -372,7 +372,7 @@ rebuild_and_play() {
 # --- UI INITIALIZATION ---
 clear
 echo "=================================================="
-echo "   Acid_Shell v1.0 // 8-Bit Bytebeat Sequencer    "
+echo "   Acid_Audio v1.0 // 8-Bit Bytebeat Sequencer    "
 echo "=================================================="
 echo "COMMANDS:"
 echo " [ENTER]      : Add Random Layer"

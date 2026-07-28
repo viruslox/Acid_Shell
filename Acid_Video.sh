@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # ==============================================================================
-#  Acid_Shell v1.0
+#  Acid_Video v1.0
 #  Procedural Video Generator / Streamer
 #  Concept by VirusLox | Code by Gemini
 # ==============================================================================
@@ -13,7 +13,7 @@ show_help() {
     echo "   / _ \|/ _| |/ _\` | \__ \ ' \/ -_) | |"
     echo "  /_/ \_\__|_|_\__,_| |___/_||_\___|_|_|"
     echo ""
-    echo "  Acid_Shell v1.0"
+    echo "  Acid_Video v1.0"
     echo "  Procedural Video Generator / Streamer"
     echo "  Concept by VirusLox | Code by Gemini"
     echo "=============================================================================="
@@ -283,7 +283,7 @@ INPUT="${INPUT//-f lavfi/-re -f lavfi}"
 
 # --- EXECUTION ---
 echo "=================================================="
-echo "   Acid_Shell v1.0 // Procedural Video Generator   "
+echo "   Acid_Video v1.0 // Procedural Video Generator   "
 echo "=================================================="
 echo "- Type: $TYPE | Size: $SIZE | FPS: $FPS"
 if [ -n "$MOD_CHAIN" ]; then echo "- Modifiers: $MOD_CHAIN"; fi

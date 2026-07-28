@@ -61,14 +61,6 @@ Use the `Acid_Video.sh` script to generate a video.
 - `-f <fps>`: **Frame Rate** (FPS) (integer between 1 and 60).
 - `-d <sec>`: **Duration** in seconds (optional). If omitted, the script runs indefinitely until interrupted (Ctrl+C).
 - `-stream <url>`: Stream to the specified URL (e.g., `rtsp://localhost:8554/mystream` or `srt://...`).
-
-### Arguments
-
-- `-t <type>`: **Type** of generator (`urandom`, `seq`, `fibonacci`, `fourier`, `fractal`, `perlin`, `reaction`, `voronoi`, `chaos`, `life`).
-- `-s <WxH>`: **Size** (resolution) in `WxH` format (e.g., `1280x720`).
-- `-f <fps>`: **Frame Rate** (FPS) (integer between 1 and 60).
-- `-d <sec>`: **Duration** in seconds (optional). If omitted, the script runs indefinitely until interrupted (Ctrl+C).
-- `-stream <url>`: Stream to the specified URL (e.g., `rtsp://localhost:8554/mystream` or `srt://...`).
 - `-save [file]`: Save output to a file. If no filename is provided, a default `AcidVideo_<type>_...webm` file is created.
 - `--update`: Self-update the script from GitHub (must be used as the only argument).
 
@@ -93,47 +85,21 @@ You can combine multiple modifiers to alter the visual output. They are applied 
 Create a 10-second video at 640x480 resolution and 30 FPS.
 
 ```bash
-./VLX_Acid_Video.sh -t fibonacci -s 640x480 -f 30 -d 10 -save
-```
-- `-save [file]`: Save output to a file. If no filename is provided, a default `AcidVideo_<type>_...webm` file is created.
-- `--update`: Self-update the script from GitHub (must be used as the only argument).
-
-*Note: `-stream` and `-save` are mutually exclusive.*
-
-### Modifiers
-
-You can combine multiple modifiers to alter the visual output. They are applied in a preset order.
-
-- `-luma`: Enable Luma Keying (transparency based on brightness).
-- `-hue`: Enable Dynamic Hue Shift.
-- `-tint`: Enable Color Tint.
-- `-vignette`: Enable Vignette effect.
-- `-zoom`: Enable Dynamic Zoom.
-- `-lagfun`: Enable Lagfun (trails/decay).
-- `-pixelate`: Enable Pixelation (Mosaic).
-- `-edge`: Enable Edge Detection.
-
-## Examples
-
-**Generate a Fibonacci pattern saved to file:**
-Create a 10-second video at 640x480 resolution and 30 FPS.
-
-```bash
-./VLX_Acid_Video.sh -t fibonacci -s 640x480 -f 30 -d 10 -save
+./Acid_Video.sh -t fibonacci -s 640x480 -f 30 -d 10 -save
 ```
 
 **Stream a Reaction-Diffusion pattern with modifiers:**
 Stream indefinitely to a local RTSP server with zoom and hue shift effects.
 
 ```bash
-./VLX_Acid_Video.sh -t reaction -s 1280x720 -f 60 -zoom -hue -stream rtsp://localhost:8554/live
+./Acid_Video.sh -t reaction -s 1280x720 -f 60 -zoom -hue -stream rtsp://localhost:8554/live
 ```
 
 **Generate a Game of Life simulation with pixelation:**
 Run a Game of Life simulation with a pixelated look.
 
 ```bash
-./VLX_Acid_Video.sh -t life -s 800x600 -f 24 -pixelate -save output.webm
+./Acid_Video.sh -t life -s 800x600 -f 24 -pixelate -save output.webm
 ```
 
 
@@ -157,9 +123,9 @@ Or start with a specific seed formula:
 ### 2. Recording
 Record your session directly to an MP3 file:
 ```bash
-./Acid_Shell.sh file [filename.mp3]
+./Acid_Audio.sh file [filename.mp3]
 ```
-*If no filename is provided, it defaults to a timestamped file (e.g., `Acid_Shell_2023-10-27_123045.mp3`).*
+*If no filename is provided, it defaults to a timestamped file (e.g., `Acid_Audio_2023-10-27_123045.mp3`).*
 
 ### 3. Streaming
 Broadcast your noise to a remote server or media gateway.
@@ -193,7 +159,7 @@ Once the shell is running, you are the conductor. Use these commands to manipula
 - **`a <formula>`**: Add a specific bytebeat formula (e.g., `a t>>4`).
   - *Allowed characters*: `0-9 t + - * / % & | ^ ( ) < > ~` and spaces.
 - **`d <id>`**: Delete a specific layer by its ID (check the Tracklist).
-- **`s`**: Save the current formula configuration to `Acid_Shell_saves.txt`.
+- **`s`**: Save the current formula configuration to `Acid_Audio_saves.txt`.
 - **`r`**: Reset everything to a fresh start.
 - **`q`**: Quit the session.
 
