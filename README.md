@@ -4,23 +4,22 @@
 
 **Acid_Audio** is a bash-based synthesizer that generates procedural 8-bit Drum & Bass entirely from mathematical formulas (bytebeat). Whether you want to jam locally, record your sessions, or stream chaotic noise to the world, this shell script has you covered.
 
-
 ## Acid_Video Features
 
 - **Procedural Generation**: Generate unique video patterns using various algorithms:
-    - `urandom`: Raw entropy stream.
-    - `seq`: Standard test source sequence.
-    - `fibonacci`: Golden ratio spiral-based mathematical visualizations.
-    - `fourier`: Tri-channel interference patterns using sine/cosine functions.
-    - `fractal`: Mandelbrot set visualization.
-    - `perlin`: Organic clouds/smoke using Perlin noise.
-    - `reaction`: Reaction-Diffusion patterns (stripes/mazes).
-    - `voronoi`: Voronoi cellular/mosaic patterns.
-    - `chaos`: Lorenz/Chaos orbits visualization.
-    - `life`: Conway's Game of Life simulation.
+  - `urandom`: Raw entropy stream.
+  - `seq`: Standard test source sequence.
+  - `fibonacci`: Golden ratio spiral-based mathematical visualizations.
+  - `fourier`: Tri-channel interference patterns using sine/cosine functions.
+  - `fractal`: Mandelbrot set visualization.
+  - `perlin`: Organic clouds/smoke using Perlin noise.
+  - `reaction`: Reaction-Diffusion patterns (stripes/mazes).
+  - `voronoi`: Voronoi cellular/mosaic patterns.
+  - `chaos`: Lissajous/Chaos orbits visualization.
+  - `life`: Conway's Game of Life simulation.
 - **Visual Modifiers**: Apply effects like zoom, hue shift, pixelation, and edge detection.
 - **Customizable**: Configure output resolution, frame rate, and duration.
-- **Streaming Support**: Stream directly to RTSP, SRT, or other FFmpeg-supported protocols.
+- **Streaming Support**: Stream directly to RTSP, RTSPS, SRT, or other FFmpeg-supported protocols.
 
 ## Acid_Audio Features
 
@@ -30,25 +29,27 @@
   - **Local Playback**: Listen directly via `aplay`.
   - **Recording**: Save your sessions to `.mp3` files.
   - **Streaming**: Push your audio to SRT, RTSP, or RTSPS endpoints using `ffmpeg`.
-- **Seamless Updates**: Audio engine uses atomic binary swapping for immediate audio synthesis without dropouts.
-- **Secure Input**: Strict allowlists for formulas and network endpoints prevent command injection and arbitrary code execution.
-
-  
+- **Seamless Updates**: Uses a persistent audio FIFO and atomic binary swapping so layer changes happen in real-time without interrupting recordings or streams.
+- **Secure Input**: Strict allowlists for formulas, filenames, and network endpoints prevent command injection and arbitrary code execution.
 
 ## Prerequisites
 
-To use this tool, ensure you have the following installed on your system:
+To use these tools, ensure you have the following installed on your system:
 
-- **FFmpeg**: The core engine used for video generation, recording and streaming features (`sudo apt install ffmpeg`).
-- **Bash**: Required to execute the generation script.
-- **Git**: Required for the self-update feature.
+- **FFmpeg**: The core engine used for video generation, recording, and streaming features (`sudo apt install ffmpeg`).
+- **Bash**: Required to execute the scripts.
 - **GCC**: To compile the bytebeat formulas (`sudo apt install build-essential`).
-- **ALSA Utils (`aplay`)**: For local playback (`sudo apt install alsa-utils`).
+- **ALSA Utils (`aplay`)**: For local audio playback (`sudo apt install alsa-utils`).
 - **Curl** or **Wget**: For the self-update feature.
+
+Make sure both scripts are executable:
+```bash
+chmod +x Acid_Video.sh Acid_Audio.sh
+```
 
 ## Acid_Video Usage
 
-Use the `Acid_Video.sh` script to generate a video.
+Use the `Acid_Video.sh` script to generate a video:
 
 ```bash
 ./Acid_Video.sh -t <type> -s <widthxheight> -f <fps> [-d <duration>] [modifiers] [-stream <url> | -save [filename]]
@@ -57,12 +58,13 @@ Use the `Acid_Video.sh` script to generate a video.
 ### Arguments
 
 - `-t <type>`: **Type** of generator (`urandom`, `seq`, `fibonacci`, `fourier`, `fractal`, `perlin`, `reaction`, `voronoi`, `chaos`, `life`).
-- `-s <WxH>`: **Size** (resolution) in `WxH` format (e.g., `1280x720`).
+- `-s <WxH>`: **Size** (resolution) in `WxH` format (e.g., `1280x720`, minimum `16x16`).
 - `-f <fps>`: **Frame Rate** (FPS) (integer between 1 and 60).
-- `-d <sec>`: **Duration** in seconds (optional). If omitted, the script runs indefinitely until interrupted (Ctrl+C).
-- `-stream <url>`: Stream to the specified URL (e.g., `rtsp://localhost:8554/mystream` or `srt://...`).
-- `-save [file]`: Save output to a file. If no filename is provided, a default `AcidVideo_<type>_...webm` file is created.
-- `--update`: Self-update the script from GitHub (must be used as the only argument).
+- `-d <sec>`: **Duration** in seconds (optional, positive number). If omitted, the script runs indefinitely until interrupted (`Ctrl+C`).
+- `-stream <url>`: Stream to the specified URL (e.g., `rtsp://localhost:8554/mystream`, `rtsps://...`, or `srt://...`).
+- `-save [file]`: Save output to a file. If no filename is provided, a default `Acid_Video_<type>_<date>_<time>.webm` file is created.
+- `update`, `--update`: Self-update the script from GitHub.
+- `help`, `--help`, `-h`: Display the built-in help message.
 
 *Note: `-stream` and `-save` are mutually exclusive.*
 
@@ -70,7 +72,7 @@ Use the `Acid_Video.sh` script to generate a video.
 
 You can combine multiple modifiers to alter the visual output. They are applied in a preset order.
 
-- `-luma`: Enable Luma Keying (transparency based on brightness).
+- `-luma`: Enable Luma Keying (transparency based on brightness; flattened in H.264 streaming mode).
 - `-hue`: Enable Dynamic Hue Shift.
 - `-tint`: Enable Color Tint.
 - `-vignette`: Enable Vignette effect.
@@ -79,7 +81,7 @@ You can combine multiple modifiers to alter the visual output. They are applied 
 - `-pixelate`: Enable Pixelation (Mosaic).
 - `-edge`: Enable Edge Detection.
 
-## Examples
+### Examples
 
 **Generate a Fibonacci pattern saved to file:**
 Create a 10-second video at 640x480 resolution and 30 FPS.
@@ -102,13 +104,7 @@ Run a Game of Life simulation with a pixelated look.
 ./Acid_Video.sh -t life -s 800x600 -f 24 -pixelate -save output.webm
 ```
 
-
 ## Acid_Audio Usage
-
-First, make the script executable:
-```bash
-chmod +x Acid_Audio.sh
-```
 
 ### 1. Local Playback
 Start the sequencer and listen on your default audio device:
@@ -125,7 +121,7 @@ Record your session directly to an MP3 file:
 ```bash
 ./Acid_Audio.sh file [filename.mp3]
 ```
-*If no filename is provided, it defaults to a timestamped file (e.g., `Acid_Audio_2023-10-27_123045.mp3`).*
+*If no filename is provided, it defaults to a timestamped file (e.g., `Acid_Audio_2023-10-27_12-30-45.mp3`).*
 
 ### 3. Streaming
 Broadcast your noise to a remote server or media gateway.
@@ -153,7 +149,7 @@ View the built-in help menu and version info:
 
 ## Interactive Commands
 
-Once the shell is running, you are the conductor. Use these commands to manipulate the soundscape:
+Once the audio shell is running, you are the conductor. Use these commands to manipulate the soundscape:
 
 - **`[ENTER]`**: Add a random layer to the mix.
 - **`a <formula>`**: Add a specific bytebeat formula (e.g., `a t>>4`).
@@ -165,17 +161,17 @@ Once the shell is running, you are the conductor. Use these commands to manipula
 
 ## Updates
 
-Keep your shell fresh with the built-in update command:
+Keep both scripts up to date with the built-in update command:
 ```bash
+./Acid_Video.sh update
 ./Acid_Audio.sh update
 ```
 
 ## Technical Notes
 
-- **Temporary Files**: The script creates a temporary directory in the current working directory (e.g., `./tmp_<timestamp>_<PID>`) to store compiled binaries. This directory is automatically cleaned up when the script exits.
+- **Temporary Files**: `Acid_Audio.sh` creates a temporary directory in the current working directory (`./vlx_tmp.XXXXXXXXXX`) to store compiled binaries and its audio FIFO. This directory is automatically cleaned up when the script exits.
 
 ---
 ## License
 
 This project is licensed under the GNU General Public License v3.0 (GPLv3). See the `LICENSE` file for details.
-
